@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Faiz Shaikh</title>
+  <meta name="description" content="Full-stack AI engineer with 3+ years of experience building production-grade AI systems, delivering high-impact solutions with expertise in AI, voice AI, backen"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0d1117;--surface:#161b22;--surface2:#1c2128;--border:#30363d;
+      --text:#e6edf3;--muted:#8b949e;--blue:#58a6ff;--blue-dim:rgba(88,166,255,.1);
+      --green:#3fb950;--amber:#d29922;
+      --mono:'SFMono-Regular','Consolas','Liberation Mono',Menlo,monospace;
+      --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+
+    /* ── HEADER ── */
+    header{background:var(--surface);border-bottom:1px solid var(--border);padding:2.5rem 0 2rem;position:relative;overflow:hidden}
+    header::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(88,166,255,.07) 0%,transparent 70%);pointer-events:none}
+    .header-inner{max-width:960px;margin:0 auto;padding:0 2rem;display:flex;align-items:flex-start;gap:2rem;position:relative}
+    .avatar{width:72px;height:72px;border-radius:10px;background:var(--blue-dim);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:1.5rem;font-weight:700;color:var(--blue);flex-shrink:0;border:1px solid #30363d}
+    .header-text h1{font-size:2.1rem;font-weight:700;letter-spacing:-0.5px;line-height:1.15;color:var(--text)}
+    .header-text .role{font-family:var(--mono);font-size:.85rem;color:var(--green);margin:.4rem 0 1rem}
+    .header-text .role::before{content:'// ';opacity:.5}
+    .contact-bar{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;list-style:none}
+    .contact-bar li{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+    .contact-bar a{color:var(--blue);text-decoration:none}
+    .contact-bar a:hover{text-decoration:underline}
+
+    /* ── LAYOUT ── */
+    .page{max-width:960px;margin:0 auto;padding:2rem 2rem 4rem;display:grid;grid-template-columns:1fr 240px;gap:2.5rem;align-items:start}
+
+    /* ── SECTION COMMON ── */
+    section{margin-bottom:2.25rem}
+    .sec-title{font-family:var(--mono);font-size:.63rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+    .sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+    /* ── SUMMARY ── */
+    .summary{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:1rem 1.2rem;font-size:.9rem;color:#c9d1d9;line-height:1.8;margin-bottom:2rem}
+
+    /* ── EXPERIENCE ── */
+    .exp-list{display:flex;flex-direction:column;gap:1rem}
+    .exp-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.25rem;transition:border-color .15s}
+    .exp-item:hover{border-color:rgba(88,166,255,.35)}
+    .exp-header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.25rem}
+    .exp-role{font-weight:700;font-size:.975rem;color:var(--text)}
+    .exp-dates{font-size:.71rem;color:var(--muted);font-family:var(--mono);background:var(--surface2);padding:.18rem .5rem;border-radius:4px;border:1px solid var(--border);white-space:nowrap}
+    .exp-company{font-size:.83rem;color:var(--blue);font-family:var(--mono);margin:.35rem 0 .7rem}
+    .exp-company::before{content:'→ ';color:var(--muted)}
+    .exp-bullets{list-style:none}
+    .exp-bullets li{position:relative;padding-left:1.1rem;margin-bottom:.3rem;font-size:.855rem;color:#c9d1d9}
+    .exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--green);font-size:.7rem;top:.18rem}
+
+    /* ── SIDEBAR ── */
+    .sidebar{}
+
+    /* ── SKILLS ── */
+    .skill-group{margin-bottom:1.1rem}
+    .skill-group-label{font-family:var(--mono);font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);margin-bottom:.4rem}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+    .skill-tag{background:var(--blue-dim);color:var(--blue);font-size:.71rem;font-family:var(--mono);padding:.18rem .5rem;border-radius:4px;border:1px solid rgba(88,166,255,.25)}
+
+    /* ── EDUCATION ── */
+    .edu-item{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:.85rem 1rem;margin-bottom:.75rem}
+    .edu-school{font-weight:700;font-size:.875rem;color:var(--text)}
+    .edu-degree{font-size:.8rem;color:var(--green);font-family:var(--mono);margin:.2rem 0}
+    .edu-meta{font-size:.75rem;color:var(--muted);font-family:var(--mono)}
+
+    /* ── CERTS ── */
+    .cert-list{list-style:none}
+    .cert-list li{font-family:var(--mono);font-size:.79rem;color:var(--muted);padding:.3rem 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:.4rem}
+    .cert-list li::before{content:'✓';color:var(--green);flex-shrink:0}
+    .cert-list li:last-child{border-bottom:none}
+
+    /* ── FOOTER ── */
+    footer{text-align:center;padding:1.25rem;background:var(--surface);border-top:1px solid var(--border);font-size:.72rem;color:var(--muted);font-family:var(--mono)}
+    footer a{color:var(--blue);text-decoration:none}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:680px){
+      .page{grid-template-columns:1fr}
+      .header-inner{flex-direction:column;gap:1rem}
+    }
+  </style>
+</head>
+<body>
+
+<div style="width:100%;height:200px;overflow:hidden;line-height:0"><img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1400&amp;h=500&amp;fit=crop&amp;q=80&amp;auto=format" alt="" style="width:100%;height:200px;object-fit:cover;display:block;opacity:0.7;filter:brightness(0.8)" loading="lazy"/></div>
+<header>
+  <div class="header-inner">
+    <div class="avatar">FA</div>
+    <div class="header-text">
+      <h1>Faiz Shaikh</h1>
+      <p class="role">Senior AI Engineer · Full-Stack Product Engineer</p>
+      <ul class="contact-bar">
+        <li><a href="mailto:prepreater1@gmail.com">prepreater1@gmail.com</a></li>
+        <li>+91-7357404369</li>
+        <li>Pune, India</li>
+        <li><a href="linkedin.com/in/prepreater" target="_blank" rel="noopener">linkedin ↗</a></li>
+        <li><a href="github.com/plasmacat420" target="_blank" rel="noopener">github ↗</a></li>
+        
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- ── MAIN COLUMN ── -->
+  <main>
+
+    
+    <blockquote class="summary">Full-stack AI engineer with 3+ years of experience building production-grade AI systems, delivering high-impact solutions with expertise in AI, voice AI, backend, frontend, and cloud infrastructure, driving business value through technology innovation.</blockquote>
+    
+
+    
+    <section>
+      <h2 class="sec-title">Experience</h2>
+      <div class="exp-list">
+        
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">AI Software Engineer</span>
+            <span class="exp-dates">Jun 2025 – Jan 2026</span>
+          </div>
+          <div class="exp-company">Fintaar Technologies Pvt Ltd · Pune, India</div>
+          
+          <ul class="exp-bullets">
+            <li>Architected a bilingual real-time voice AI platform, reducing per-call cost by 79%</li><li>Built LangGraph multi-agent systems, decreasing query resolution time by 40%</li><li>Engineered RAG knowledge pipelines, improving retrieval accuracy by 35%</li><li>Designed production-grade system prompts for voice bots, ensuring tone and conversation flow</li><li>Led end-to-end LLM, STT, and TTS provider evaluation, selecting the optimal production stack</li><li>Shipped full-stack features, maintaining 99.9% uptime, and managed live deployments</li><li>Embedded security tools into CI/CD, ensuring zero security incidents</li>
+          </ul>
+          
+        </div>
+        
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">AI Data Engineer</span>
+            <span class="exp-dates">Jan 2026 – Present</span>
+          </div>
+          <div class="exp-company">Delta Foods · Pune, India</div>
+          
+          <ul class="exp-bullets">
+            <li>Designed a Claude-powered Tally data extraction pipeline, automating data entry</li><li>Built an AI-assisted GST compliance review system, cross-validating filings</li><li>Engineered automated sales and SKU performance reporting, surfacing pricing trends and margin insights</li><li>Applied predictive analytics to inventory planning, reducing overstock and improving supply chain decisions</li>
+          </ul>
+          
+        </div>
+        
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">Backend Developer</span>
+            <span class="exp-dates">Oct 2022 – Apr 2023</span>
+          </div>
+          <div class="exp-company">Script Lanes · Pune, India</div>
+          
+          <ul class="exp-bullets">
+            <li>Designed and built RESTful APIs for routing, invoicing, and real-time vehicle tracking</li><li>Integrated Google Maps API for live route tracking and ETA, optimizing DB queries and auth workflows</li><li>Containerised services with Docker, wired CI/CD pipelines, and tested all endpoints</li>
+          </ul>
+          
+        </div>
+        
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">Data Analyst Intern</span>
+            <span class="exp-dates">Feb 2022 – May 2022</span>
+          </div>
+          <div class="exp-company">SkyRoots Ventures · Pune, India</div>
+          
+          <ul class="exp-bullets">
+            <li>Performed statistical analysis and EDA across operational datasets</li><li>Built predictive models to surface actionable business insights</li>
+          </ul>
+          
+        </div>
+        
+      </div>
+    </section>
+    
+
+  </main>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+
+    
+    <section>
+      <h2 class="sec-title">Skills</h2>
+      
+        
+        <div class="skill-group">
+          <div class="skill-group-label">AI/Agents</div>
+          <div class="skill-tags">
+            <span class="skill-tag">LangGraph</span><span class="skill-tag">LangChain</span><span class="skill-tag">RAG</span><span class="skill-tag">Agentic AI</span><span class="skill-tag">MCP</span><span class="skill-tag">Prompt Engineering</span><span class="skill-tag">LLMOps</span><span class="skill-tag">LangSmith</span><span class="skill-tag">Milvus</span><span class="skill-tag">OpenAI</span><span class="skill-tag">Groq</span><span class="skill-tag">Claude API</span>
+          </div>
+        </div>
+        
+        <div class="skill-group">
+          <div class="skill-group-label">Voice AI</div>
+          <div class="skill-tags">
+            <span class="skill-tag">LiveKit</span><span class="skill-tag">WebRTC</span><span class="skill-tag">Whisper STT</span><span class="skill-tag">Sarvam TTS</span><span class="skill-tag">Deepgram</span><span class="skill-tag">Cartesia TTS</span>
+          </div>
+        </div>
+        
+        <div class="skill-group">
+          <div class="skill-group-label">Backend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span><span class="skill-tag">FastAPI</span><span class="skill-tag">Node.js</span><span class="skill-tag">TypeScript</span><span class="skill-tag">REST APIs</span><span class="skill-tag">.NET/C#</span>
+          </div>
+        </div>
+        
+        <div class="skill-group">
+          <div class="skill-group-label">Frontend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">React.js</span><span class="skill-tag">JavaScript</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Three.js/WebGL</span><span class="skill-tag">Angular</span>
+          </div>
+        </div>
+        
+        <div class="skill-group">
+          <div class="skill-group-label">Cloud &amp; Infra</div>
+          <div class="skill-tags">
+            <span class="skill-tag">AWS</span><span class="skill-tag">Azure AI Foundry</span><span class="skill-tag">AKS</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">CI/CD</span><span class="skill-tag">GitHub Actions</span>
+          </div>
+        </div>
+        
+        <div class="skill-group">
+          <div class="skill-group-label">Data &amp; Systems</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Data Engineering</span><span class="skill-tag">Predictive Analytics</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">SQLite</span><span class="skill-tag">aiosqlite</span><span class="skill-tag">pandas</span><span class="skill-tag">EDA</span>
+          </div>
+        </div>
+        
+        <div class="skill-group">
+          <div class="skill-group-label">Security/DevOps</div>
+          <div class="skill-tags">
+            <span class="skill-tag">SAST</span><span class="skill-tag">DAST</span><span class="skill-tag">CodeQL</span><span class="skill-tag">Secret Scanning</span><span class="skill-tag">Rolling Deployments</span>
+          </div>
+        </div>
+        
+      
+    </section>
+    
+
+    
+    <section>
+      <h2 class="sec-title">Education</h2>
+      
+      <div class="edu-item">
+        <div class="edu-school">Manipal University Jaipur</div>
+        <div class="edu-degree">B.Tech, Computer &amp; Communication Engineering</div>
+        <div class="edu-meta">Jul 2018 → Sep 2022 · GPA 7.00</div>
+        <div class="edu-meta">Relevant coursework: Machine Learning, DSA, Cloud Computing, Cryptography &amp; Security, Network Security, Hybrid Soft Computing, Semantic Web, DBMS, Computer Networks, OOP, Formal Languages</div>
+      </div>
+      
+    </section>
+    
+
+    
+    <section>
+      <h2 class="sec-title">Certifications</h2>
+      <ul class="cert-list">
+        <li>Azure AI Agents with Azure Kubernetes Service (AKS) — Udemy Issued Sep 2025</li><li>Agentic AI Bootcamp: LangGraph &amp; LangChain — Udemy Issued Jun 2025</li>
+      </ul>
+    </section>
+    
+
+  </aside>
+
+</div>
+
+<footer>
+  Built with <a href="https://plasmacat420.github.io/pagedIn/" target="_blank" rel="noopener">PagedIn</a>
+</footer>
+
+</body>
+</html>
